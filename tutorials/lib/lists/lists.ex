@@ -61,7 +61,7 @@ defmodule Tutorials.Lists do
   # <--------------------- FlatMap --------------------->
 
   def flat_map(elements, func, acc \\ [])
-  def flat_map(elements, func, ac). do: acc
+  def flat_map(_, _, acc), do: acc
   def flat_map([h | t], func, acc), do: flat_map(t, func, func.(h))
 
 end

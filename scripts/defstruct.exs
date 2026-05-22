@@ -2,12 +2,16 @@ defmodule Subscriber do
   defstruct name: "", paid: false, over_18: true
 end
 
-IO.puts(s1 = %Subscriber{})
-IO.puts(s2 = %Subscriber{name: "Dave"})
-IO.puts(s3 = %Subscriber{name: "Mary", paid: true})
-IO.puts(s3.name)
-IO.puts(%Subscriber{name: a_name} = s3)
-IO.puts(%Subscriber{name: "Mary", over_18: true, paid: true})
+defmodule Subs do
+  s1 = %Subscriber{}
+  s1
+  s2 = %Subscriber{name: "Dave"}
+  s2
+  s3 = %Subscriber{name: "Mary", paid: true}
+  s3.name
+  %Subscriber{name: a_name} = s3
+  %Subscriber{name: "Mary", over_18: true, paid: true}
+end
 
 defmodule Attendee do
   defstruct name: "", paid: false, over_18: true
@@ -25,9 +29,11 @@ defmodule Attendee do
   end
 end
 
-a1 = %Attendee{name: "Dave", over_18: true}
-IO.puts(Attendee.may_attend_after_party(a1))
-a2 = %Attendee{a1 | paid: true}
-IO.puts(Attendee.may_attend_after_party(a2))
-a3 = %Attendee{}
-IO.puts(Attendee.print_vip_badge(a3))
+defmodule Atts do
+  a1 = %Attendee{name: "Dave", over_18: true}
+  IO.puts(Attendee.may_attend_after_party(a1))
+  a2 = %Attendee{a1 | paid: true}
+  IO.puts(Attendee.may_attend_after_party(a2))
+  a3 = %Attendee{}
+  # IO.puts(Attendee.print_vip_badge(a3))
+end

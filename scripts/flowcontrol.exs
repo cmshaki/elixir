@@ -2,13 +2,11 @@ defmodule FlowControl do
   def case() do
     list = [1, 2, 3]
 
-    case Enum.at(list, 2) do
+    case Enum.at(list, 1) do
       1 -> "This won't print"
       3 -> "3 is a match"
       _ -> "Catch all"
     end
-
-    IO.puts("Hello #{name}")
   end
 
   defmodule Post do

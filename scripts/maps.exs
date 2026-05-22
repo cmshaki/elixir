@@ -7,7 +7,7 @@ defmodule Maps do
     IO.puts(my_map.a)
     # arrow notation used for strings and other data types as keys
     map2 = %{"a" => 1, "b" => 2, "c" => 3}
-    # get variable "c"
+    # get key "c"
     %{"c" => c} = map2
     # A lot of features available with default Map function
     map2 = %{map2 | "c" => 4} # update map on variable "c"

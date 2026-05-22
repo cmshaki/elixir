@@ -1,8 +1,8 @@
 defmodule Charlist do
   def chars() do
     # character list uses single quotes
-    char1 = 'Bread'
-    IO.put('Hello ' ++ char1) # uses double ++ for concatenation
+    char1 = ~c"Bread" # '' is deprecated use ~c"" instead
+    IO.put(~c"Hello " ++ char1) # uses double ++ for concatenation
     char = ~c"Bread"
     # IO.puts(i(char))
     # i is a native function that checks type
