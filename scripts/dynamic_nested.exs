@@ -9,7 +9,6 @@ nested = %{
   westley: %{
     actor: %{
       first: "Cary",
-      # typo!
       last: "Elwes"
     },
     role: "farm boy"

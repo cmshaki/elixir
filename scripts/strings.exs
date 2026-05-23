@@ -1,17 +1,14 @@
 defmodule Strings do
   def do
     name = "Bread"
-    <<"Br", rest::binary>> = name
-    # using <<>> shows string character values e.g 79 for O
+    <<"Br", rest::binary>> = name  # binary pattern match on a string prefix
     IO.puts(rest)
-    <<head::binary-size(2), rest::binary>> = name
-    # shows string character value for the head with "Br"
-    # shows "ead value for the rest variable
+    <<head::binary-size(2), rest::binary>> = name  # extract first 2 bytes as `head`
     IO.puts(rest)
-    "a" <> all = "avenger" # all is similar to an array tail
-    IO.puts(all)
-    msg = "Hello " <> name # Concatinating strings
-    IO.puts(?0) # This will print out the charcter value of O
+    "a" <> rest = "avenger"  # string match — `rest` captures everything after "a"
+    IO.puts(rest)
+    msg = "Hello " <> name
+    IO.puts(?0)  # ?0 is the integer codepoint of the character '0' (48)
     IO.puts(msg)
   end
 end

@@ -1,9 +1,6 @@
 defmodule Tutorials.Lists do
   @moduledoc """
-
-  Function Summary:
-
-  1. sum
+  Custom list operations implemented with pattern matching and tail recursion.
   """
 
   @doc """
@@ -24,7 +21,6 @@ defmodule Tutorials.Lists do
     sum_tail_rec(t, h + acc)
   end
 
-  # <--------------------- Reverse --------------------->
   @spec reverse([any()], [any()]) :: [any()]
   def reverse(elements, acc \\ [])
   def reverse([], acc), do: acc
@@ -33,32 +29,18 @@ defmodule Tutorials.Lists do
     reverse(t, [h | acc])
   end
 
-  # <--------------------- Map --------------------->
-  # annonymous functions need dot notation to be called
-  # e.g double = fn x -> x * 2 end
-  # double.(2)
+  # accumulates in reverse order, so reverse/1 is called on the result
   @spec map([any()], (any() -> any()), [any()]) :: [any()]
   def map(elements, func, acc \\ [])
   def map([], _, acc), do: reverse(acc)
   def map([h | t], func, acc), do: map(t, func, [func.(h) | acc])
-  # e.g Tutorials.Lists.reverse(Tutorials.Lists.map([1,2,3], fn x -> x *2 end))
-  # A simpler way is to use the pipeline operator
-  # Tutorials.Lists.map([1,2,3], fn x -> x *2 end) |> Tutorials.Lists.reverse()
-  # double = fn x -> x * 2 end
-  # [1, 2, 3, 4] |> Tutorials.Lists.map(double) |> Tutorials.Lists.reverse
-  # [1, 2, 3, 4] |> Tutorials.Lists.map(double) |> Enum.reverse
-  # first argument is passed automatically when using a pipeline operator
 
-  # <--------------------- Concat --------------------->
-  # [1, 2, 3] ++ [4, 5, 6]
   @spec concat([any()], [any()]) :: [any()]
   def concat(src, dst), do: concat(src |> reverse(), dst)
 
   @spec concat_func([any()], [any()]) :: [any()]
-  defp concat_func([], dst), do: dst # defp is a private function
+  defp concat_func([], dst), do: dst
   defp concat_func([h | t], dst), do: concat_func(t, [h | dst])
-
-  # <--------------------- FlatMap --------------------->
 
   def flat_map(elements, func, acc \\ [])
   def flat_map(_, _, acc), do: acc

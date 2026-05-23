@@ -20,6 +20,7 @@ defmodule Attendee do
     attendee.paid && attendee.over_18
   end
 
+  # guard + pattern match: first clause handles non-empty names; second raises
   def print_vip_badge(%Attendee{name: name}) when name != "" do
     IO.puts("Very cheap badge for #{name}")
   end
@@ -35,5 +36,5 @@ defmodule Atts do
   a2 = %Attendee{a1 | paid: true}
   IO.puts(Attendee.may_attend_after_party(a2))
   a3 = %Attendee{}
-  # IO.puts(Attendee.print_vip_badge(a3))
+  # print_vip_badge(a3) would raise because a3 has no name
 end

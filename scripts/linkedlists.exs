@@ -1,6 +1,5 @@
 defmodule LinkedLists do
-  # Lists in Elixir are Single Linked Lists
-  # Linked Lists are Recursive in nature
+  # Lists in Elixir are singly linked; recursive patterns are idiomatic
   def map([], _func) do
     []
   end
@@ -53,23 +52,15 @@ defmodule LinkedLists do
     list = ["a", "b", "c"]
     [first, _, _] = list
     IO.puts(first)
-    [_, _, third] = list # Ignore first and second value
+    [_, _, third] = list  # ignore first two elements
     [head | tail] = list
     IO.puts(Enum.at(list, 0))
-    # Enum inbuilt function to get index
-    # h is an inbuilt helper function that
-    # can show documentation e.g h Enum
+    # use `h Enum` in IEx to browse Enum functions
     IO.puts(Enum.)
-    # Shows all enum functions
     IO.puts(third)
-    # head
     IO.puts(hd(list))
-    # tail
     list = [head | tail ++ ["d"]]
-    # Pipe operator also known as cons
     IO.puts(tl(list))
-    # tl function ignores the head value
-    # and returns the tail
     newlist = [3 | []]
     IO.puts(tl(newlist))
     newlist = [2, [3 | []]]

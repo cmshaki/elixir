@@ -23,7 +23,7 @@ defmodule FlowControl do
       _ -> "Got a post from Constantine"
     end
 
-    post1 = %{post1 | author: "Anthony"} # update struct
+    post1 = %{post1 | author: "Anthony"}
 
     case post1 do
       %{author: "Octavian"} -> "Got a post from Octavian"
@@ -39,7 +39,7 @@ defmodule FlowControl do
     end
 
     cond do
-      hd(list) == 1 -> "Got a 1" # hd is the head function
+      hd(list) == 1 -> "Got a 1"
       true -> "Head is #{hd(list)}"
     end
 

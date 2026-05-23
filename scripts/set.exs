@@ -1,3 +1,4 @@
+# MapSet is Elixir's set type — elements are unique and unordered
 set1 = 1..5 |> Enum.into(MapSet.new())
 # MapSet<[1, 2, 3, 4, 5]>
 set2 = 3..8 |> Enum.into(MapSet.new())

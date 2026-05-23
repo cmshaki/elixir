@@ -1,12 +1,9 @@
 defmodule KeywordList do
   def klists() do
     data = [a: 1, b: 2]
-    # Saved as an atom and item
-    [{:a, 1}] = [a: 1]
-    # Keyword function can be used to work
-    # with Keyword Lists
-    # Use helper function h or Keyword. to see methods
-    IO.puts(data[:a]) # Get value of :a
+    [{:a, 1}] = [a: 1]  # keyword list syntax desugars to a list of 2-tuples
+    # use `h Keyword` in IEx to browse available Keyword functions
+    IO.puts(data[:a])
     IO.puts(data[:b])
   end
 end

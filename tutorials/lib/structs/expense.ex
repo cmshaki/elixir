@@ -42,7 +42,7 @@ defmodule Tutorials.Structs.Expense do
 
   @spec update_amount(String.t(), number()) :: [t()]
   def update_amount(title, amount) do
-    # filter, expense
+    # single-element destructure will raise if title matches zero or more than one item
     [item] = sample() |> Enum.filter(fn %{title: expense_title} -> expense_title == title end)
     new_item = %{item | amount: amount}
 

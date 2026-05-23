@@ -49,12 +49,7 @@ defmodule Tutorials.Structs.SevenWonders do
     wonders |> Enum.reduce([], fn wonder, acc -> [{ String.to_atom(wonder.name), wonder.country } | acc] end)
   end
 
-  # ----------------------- For -----------------------
-  # You can use the short hand syntax when mapping enumerables
-  # e.g Enum.map(wonders, fn wonder -> wonder.name end) can be written us
-  # Enum.map(wonders, &(&1.name))
-  # You can also use the for comprehension
-  # for %{name: name} <- wonders, do: name
+  # equivalent to: Enum.map(wonders, &(&1.name))
   def all_names(wonders) do
     for %{name: name} <- wonders, do: name
   end

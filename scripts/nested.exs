@@ -15,9 +15,7 @@ IO.puts(report(%BugReport{report | owner: %Customer{report.owner | company: "Pra
 IO.puts(put_in(report.owner.company, "PragProg"))
 IO.puts(update_in(report.owner.name, &("Mr. " <> &1)))
 
-# If you are using the nested accessor functions on keyword lists
-# and maps or non-struct data structures you can access properties
-# through atoms
+# for plain maps/keyword lists, use bracket notation [:key] instead of dot notation .key
 IO.puts(report = %{owner: %{name: "Dave", company: "Pragmatic"}, severity: 1})
 IO.puts(put_in(report[:owner][:company], "PragProg"))
 IO.puts(update_in(report[:owner][:name], &("Mr. " <> &1)))

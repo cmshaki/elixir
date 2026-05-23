@@ -1,4 +1,5 @@
 defmodule WeatherHistory do
+  # filters rows matching target_loc; each row is [timestamp, location_id, temp, rainfall]
   def for_location([], _target_loc), do: []
 
   def for_location([head = [_, target_loc, _, _] | tail], target_loc) do

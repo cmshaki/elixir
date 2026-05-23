@@ -7,6 +7,7 @@ defmodule MapsQueryModule do
     %{name: "Sneezy", height: 1.28}
   ]
 
+  # for comprehension with a guard — height > 1.5 filters the collection
   def checkPeoplesHeight do
     IO.inspect(for person = %{height: height} <- people, height > 1.5, do: person)
   end
@@ -32,6 +33,7 @@ defmodule MapsQueryModule do
   def keys do
     data = %{name: "Dave", state: "TX", likes: "Elixir"}
 
+    # ^key pins the loop variable so it matches the map key rather than rebinding
     for key <- [:name, :likes] do
       %{^key => value} = data
       value

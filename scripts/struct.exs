@@ -6,10 +6,7 @@ end
 defmodule TestUser do
   def user() do
     user1 = %User{username: "rivals", age: 14, email: "myemail@randomemail.com"}
-    # %{username: username} = user1
-    # username
-    # updating struct
-    user1 = %{user1 | age: 21}
+    user1 = %{user1 | age: 21}  # update a field with the struct update syntax
     user1
   end
 end
